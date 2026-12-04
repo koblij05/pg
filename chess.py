@@ -56,13 +56,13 @@ class Pawn(Piece):
         row, col = self.position
         moves = []
         if self.color == "black":
-            moves.append((row + 1, col))
-            if row == 2:
-                moves.append((row + 2, col))
-        else:
             moves.append((row - 1, col))
             if row == 7:
                 moves.append((row - 2, col))
+        else:
+            moves.append((row + 1, col))
+            if row == 2:
+                moves.append((row + 2, col))
         return self.filter_positions_on_board(moves)
     
     def __str__(self):
